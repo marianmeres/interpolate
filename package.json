@@ -1,6 +1,6 @@
 {
   "name": "@marianmeres/interpolate",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Simple, zero-dependency string interpolation with Docker Compose-inspired syntax. Replaces ${VAR} placeholders with values from a context object, with defaults (:-), assertions (:? / :!), conditional replacements (:+) and $$ escapes.",
   "license": "MIT",
   "author": "Marian Meres",
