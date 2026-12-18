@@ -71,8 +71,8 @@ export function interpolate(
 	context?: Record<string, string> | null
 ): string {
 	const ctx = context ?? {};
-	const hasKey = (k: string) =>
-		Object.prototype.hasOwnProperty.call(ctx, k);
+	// biome-ignore lint/suspicious/noPrototypeBuiltins: same semantics as Object.hasOwn, without the ES2022 floor
+	const hasKey = (k: string) => Object.prototype.hasOwnProperty.call(ctx, k);
 
 	return str.replace(
 		/\$\$|\$\{([^}]+)\}|\$([A-Z_][A-Z0-9_]*)/g,
@@ -81,11 +81,13 @@ export function interpolate(
 			if (match === "$$") return "$";
 
 			// unbraced variables eg $VAR
-			if (unbraced !== undefined) return hasKey(unbraced) ? ctx[unbraced] : match;
+			// biome-ignore lint/style/noNonNullAssertion: hasKey() just proved the key is present
+			if (unbraced !== undefined) return hasKey(unbraced) ? ctx[unbraced]! : match;
 
 			// Direct key lookup wins — supports names that contain operator
 			// characters (`-`, `:`, `?`, `!`, `+`) when present literally in context.
-			if (hasKey(braced)) return ctx[braced];
+			// biome-ignore lint/style/noNonNullAssertion: hasKey() just proved the key is present
+			if (hasKey(braced)) return ctx[braced]!;
 
 			// Otherwise, parse Docker Compose-inspired operators.
 			// https://docs.docker.com/reference/compose-file/interpolation/

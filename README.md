@@ -46,10 +46,10 @@ parsing only kicks in when the literal name is not present in the context.
 
 ## Install
 ```sh
-deno add jsr:@marianmeres/interpolate
+npm install @marianmeres/interpolate
 ```
 ```sh
-npm install @marianmeres/interpolate
+deno add jsr:@marianmeres/interpolate
 ```
 
 ## Example usage
