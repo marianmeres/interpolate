@@ -71,8 +71,7 @@ export function interpolate(
 	context?: Record<string, string> | null,
 ): string {
 	const ctx = context ?? {};
-	// biome-ignore lint/suspicious/noPrototypeBuiltins: same semantics as Object.hasOwn, without the ES2022 floor
-	const hasKey = (k: string) => Object.prototype.hasOwnProperty.call(ctx, k);
+	const hasKey = (k: string) => Object.hasOwn(ctx, k);
 
 	return str.replace(
 		/\$\$|\$\{([^}]+)\}|\$([A-Z_][A-Z0-9_]*)/g,

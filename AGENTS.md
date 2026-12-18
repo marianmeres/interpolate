@@ -7,8 +7,8 @@
 - **Dependencies**: Zero runtime dependencies
 - **Stack**: TypeScript (erasable-only), Node LTS (`.node-version`), pnpm,
   `node:test`, Biome
-- **Runtime**: any JS runtime (Node, browsers, Deno); web-standard JS only, no
-  runtime APIs
+- **Runtime**: any ES2022+ JS runtime (Node, browsers, Deno); web-standard JS
+  only, no runtime APIs
 - **Registries**: npm (built `dist/`, from `package.json`) and JSR (the `.ts`
   source, from `jsr.json`). JSR stays while a Deno consumer exists;
   `package.json` holds the version
