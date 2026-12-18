@@ -30,17 +30,17 @@ function interpolate(
 
 ## Syntax Reference
 
-| Pattern | Behavior |
-|---------|----------|
-| `$$` | Literal `$` (escape) |
-| `$VAR` | Substitute if uppercase, else literal |
-| `${VAR}` | Substitute (any case), empty if unset |
-| `${VAR:-default}` | Default if unset OR empty |
-| `${VAR-default}` | Default if unset only |
-| `${VAR:?msg}` or `${VAR:!msg}` | Throw if unset OR empty |
-| `${VAR?msg}` or `${VAR!msg}` | Throw if unset only |
-| `${VAR:+val}` | Use val if set AND non-empty |
-| `${VAR+val}` | Use val if set (even empty) |
+| Pattern                        | Behavior                              |
+| ------------------------------ | ------------------------------------- |
+| `$$`                           | Literal `$` (escape)                  |
+| `$VAR`                         | Substitute if uppercase, else literal |
+| `${VAR}`                       | Substitute (any case), empty if unset |
+| `${VAR:-default}`              | Default if unset OR empty             |
+| `${VAR-default}`               | Default if unset only                 |
+| `${VAR:?msg}` or `${VAR:!msg}` | Throw if unset OR empty               |
+| `${VAR?msg}` or `${VAR!msg}`   | Throw if unset only                   |
+| `${VAR:+val}`                  | Use val if set AND non-empty          |
+| `${VAR+val}`                   | Use val if set (even empty)           |
 
 ## Key Implementation Details
 

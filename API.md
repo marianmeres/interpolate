@@ -15,9 +15,9 @@ function interpolate(
 
 ### Parameters
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `str` | `string` | The template string containing variable placeholders to interpolate |
+| Parameter | Type                                          | Description                                                                                                  |
+| --------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `str`     | `string`                                      | The template string containing variable placeholders to interpolate                                          |
 | `context` | `Record<string, string> \| null \| undefined` | Variable names to their string values. Optional; when omitted or nullish, all variables are treated as unset |
 
 ### Returns
@@ -30,17 +30,18 @@ function interpolate(
 
 ## Supported Syntax
 
-The term *unset* means `undefined` and *empty* means an empty string `""`.
+The term _unset_ means `undefined` and _empty_ means an empty string `""`.
 
 ### Basic Substitution
 
-| Syntax | Description | Example |
-|--------|-------------|---------|
-| `$$` | Escaped literal dollar sign | `$$100` → `$100` |
-| `$VAR` | Unbraced substitution (uppercase names only) | `$NAME` matches only `[A-Z_][A-Z0-9_]*` |
-| `${VAR}` | Braced substitution (any case) | `${name}`, `${Name}`, `${NAME}` all work |
+| Syntax   | Description                                  | Example                                  |
+| -------- | -------------------------------------------- | ---------------------------------------- |
+| `$$`     | Escaped literal dollar sign                  | `$$100` → `$100`                         |
+| `$VAR`   | Unbraced substitution (uppercase names only) | `$NAME` matches only `[A-Z_][A-Z0-9_]*`  |
+| `${VAR}` | Braced substitution (any case)               | `${name}`, `${Name}`, `${NAME}` all work |
 
 **Notes:**
+
 - `$$` is an escape sequence producing a single literal `$`. It also shields
   the following text from interpolation: `$$VAR` → `$VAR` (literal).
 - Unbraced `$VAR` only matches uppercase variable names following the pattern
@@ -49,30 +50,30 @@ The term *unset* means `undefined` and *empty* means an empty string `""`.
 
 ### Default Value Operators
 
-| Syntax | Description |
-|--------|-------------|
+| Syntax            | Description                                |
+| ----------------- | ------------------------------------------ |
 | `${VAR:-default}` | Use `default` if VAR is **unset or empty** |
-| `${VAR-default}` | Use `default` only if VAR is **unset** |
+| `${VAR-default}`  | Use `default` only if VAR is **unset**     |
 
 The colon (`:`) modifier makes the operator also consider empty strings as "missing".
 
 ### Error Assertion Operators
 
-| Syntax | Description |
-|--------|-------------|
-| `${VAR:?error}` | Throw error if VAR is **unset or empty** |
-| `${VAR?error}` | Throw error only if VAR is **unset** |
+| Syntax          | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `${VAR:?error}` | Throw error if VAR is **unset or empty**               |
+| `${VAR?error}`  | Throw error only if VAR is **unset**                   |
 | `${VAR:!error}` | Throw error if VAR is **unset or empty** (alternative) |
-| `${VAR!error}` | Throw error only if VAR is **unset** (alternative) |
+| `${VAR!error}`  | Throw error only if VAR is **unset** (alternative)     |
 
 Both `?` and `!` are supported for assertion syntax. If no error message is provided (e.g., `${VAR:?}`), a generic error message is thrown: `"VAR is not set"`.
 
 ### Conditional Replacement Operators
 
-| Syntax | Description |
-|--------|-------------|
-| `${VAR:+replacement}` | Use `replacement` if VAR is **set and non-empty**, otherwise empty |
-| `${VAR+replacement}` | Use `replacement` if VAR is **set** (even if empty), otherwise empty |
+| Syntax                | Description                                                          |
+| --------------------- | -------------------------------------------------------------------- |
+| `${VAR:+replacement}` | Use `replacement` if VAR is **set and non-empty**, otherwise empty   |
+| `${VAR+replacement}`  | Use `replacement` if VAR is **set** (even if empty), otherwise empty |
 
 ## Usage Examples
 

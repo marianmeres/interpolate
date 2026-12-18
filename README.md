@@ -6,7 +6,7 @@
 
 Simple, zero-dependency string interpolation utility with Docker Compose-inspired syntax.
 
-Inspired by [docker compose interpolation syntax](https://docs.docker.com/reference/compose-file/interpolation/), 
+Inspired by [docker compose interpolation syntax](https://docs.docker.com/reference/compose-file/interpolation/),
 with minor extension (read NOTE below). The nested notation is not supported.
 
 The context (source data to interpolate from) is provided as a parameter.
@@ -16,6 +16,7 @@ The context (source data to interpolate from) is provided as a parameter.
 The _unset_ below means `undefined` and _empty_ means empty string.
 
 **IMPORTANT NOTES:**
+
 - The unbraced syntax `$VAR` only matches uppercase variable names (pattern: `/[A-Z_][A-Z0-9_]*/`).
   This follows Docker Compose conventions. Use braced syntax `${var}` for lowercase or mixed-case names.
 - Context values must be strings. The function signature is `Record<string, string>`.
@@ -45,6 +46,7 @@ means `${my-var}` with `{ "my-var": "value" }` resolves to `"value"`. Operator
 parsing only kicks in when the literal name is not present in the context.
 
 ## Install
+
 ```sh
 npm install @marianmeres/interpolate
 ```

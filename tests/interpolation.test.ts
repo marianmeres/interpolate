@@ -8,10 +8,7 @@ test("no placeholders", () => {
 
 test("unbraced", () => {
 	assert.equal(interpolate("foo $FOO baz", { FOO: "bar" }), "foo bar baz");
-	assert.equal(
-		interpolate("foo \n$FOO\n baz", { FOO: "bar" }),
-		"foo \nbar\n baz"
-	);
+	assert.equal(interpolate("foo \n$FOO\n baz", { FOO: "bar" }), "foo \nbar\n baz");
 
 	// if not found returns itself
 	assert.equal(interpolate("foo $FOO baz", {}), "foo $FOO baz");
@@ -45,7 +42,7 @@ test("error if unset or empty", () => {
 		// does not throw
 		assert.equal(
 			interpolate(`foo \${FOO:${c}error} baz`, { FOO: "bar" }),
-			"foo bar baz"
+			"foo bar baz",
 		);
 	});
 });
@@ -57,13 +54,10 @@ test("error only if unset", () => {
 			message: "msg",
 		});
 		// does not throw
-		assert.equal(
-			interpolate(`foo \${FOO${c}error} baz`, { FOO: "" }),
-			"foo  baz"
-		);
+		assert.equal(interpolate(`foo \${FOO${c}error} baz`, { FOO: "" }), "foo  baz");
 		assert.equal(
 			interpolate(`foo \${FOO${c}error} baz`, { FOO: "bar" }),
-			"foo bar baz"
+			"foo bar baz",
 		);
 	});
 });
@@ -74,7 +68,7 @@ test("replacement if is set and non-empty", () => {
 	// is set non-empty -> replacement
 	assert.equal(
 		interpolate("foo ${FOO:+replace} baz", { FOO: "bar" }),
-		"foo replace baz"
+		"foo replace baz",
 	);
 
 	// is set empty -> empty
@@ -89,13 +83,10 @@ test("replacement if is set", () => {
 	// is set -> replacement
 	assert.equal(
 		interpolate("foo ${FOO+replace} baz", { FOO: "bar" }),
-		"foo replace baz"
+		"foo replace baz",
 	);
 	// is set empty -> replacement
-	assert.equal(
-		interpolate("foo ${FOO+replace} baz", { FOO: "" }),
-		"foo replace baz"
-	);
+	assert.equal(interpolate("foo ${FOO+replace} baz", { FOO: "" }), "foo replace baz");
 	// is unset -> empty
 	assert.equal(interpolate("foo ${FOO+replace} baz", {}), "foo  baz");
 });
@@ -105,14 +96,14 @@ test("uppercase only for unbraced variables", () => {
 	assert.equal(interpolate("foo $bar baz", { bar: "qux" }), "foo $bar baz");
 	assert.equal(
 		interpolate("foo $camelCase baz", { camelCase: "qux" }),
-		"foo $camelCase baz"
+		"foo $camelCase baz",
 	);
 
 	// but works with braced syntax
 	assert.equal(interpolate("foo ${bar} baz", { bar: "qux" }), "foo qux baz");
 	assert.equal(
 		interpolate("foo ${camelCase} baz", { camelCase: "qux" }),
-		"foo qux baz"
+		"foo qux baz",
 	);
 
 	// uppercase works for both
@@ -120,33 +111,27 @@ test("uppercase only for unbraced variables", () => {
 	assert.equal(interpolate("foo ${BAR} baz", { BAR: "qux" }), "foo qux baz");
 
 	// underscore is allowed
-	assert.equal(
-		interpolate("foo $FOO_BAR baz", { FOO_BAR: "qux" }),
-		"foo qux baz"
-	);
-	assert.equal(
-		interpolate("foo $_FOO baz", { _FOO: "qux" }),
-		"foo qux baz"
-	);
+	assert.equal(interpolate("foo $FOO_BAR baz", { FOO_BAR: "qux" }), "foo qux baz");
+	assert.equal(interpolate("foo $_FOO baz", { _FOO: "qux" }), "foo qux baz");
 });
 
 test("multiple placeholders in one string", () => {
 	// multiple different variables
 	assert.equal(
 		interpolate("${A} ${B} ${C}", { A: "one", B: "two", C: "three" }),
-		"one two three"
+		"one two three",
 	);
 
 	// same variable multiple times
 	assert.equal(
 		interpolate("${FOO} and ${FOO} again", { FOO: "bar" }),
-		"bar and bar again"
+		"bar and bar again",
 	);
 
 	// mixed syntax
 	assert.equal(
 		interpolate("$A ${B} $C", { A: "one", B: "two", C: "three" }),
-		"one two three"
+		"one two three",
 	);
 
 	// complex example with different operators
@@ -156,7 +141,7 @@ test("multiple placeholders in one string", () => {
 			B: "val",
 			C: "last",
 		}),
-		"value set last"
+		"value set last",
 	);
 
 	// adjacent placeholders
@@ -170,7 +155,7 @@ test("malformed and edge case syntax", () => {
 	// nested braces (not supported - inner ${BAR} gets replaced first)
 	assert.equal(
 		interpolate("foo ${${BAR}} baz", { BAR: "qux", qux: "nested" }),
-		"foo } baz"
+		"foo } baz",
 	);
 
 	// incomplete placeholder
@@ -187,17 +172,11 @@ test("malformed and edge case syntax", () => {
 	// special characters in braced names
 	// Direct key lookup wins — if the braced content is a literal key of
 	// context, it resolves to that value even when it contains operator chars.
-	assert.equal(
-		interpolate("foo ${my-var} baz", { "my-var": "dash" }),
-		"foo dash baz"
-	);
+	assert.equal(interpolate("foo ${my-var} baz", { "my-var": "dash" }), "foo dash baz");
 	// When the literal key is NOT present, dash still triggers operator parsing.
 	assert.equal(interpolate("foo ${FOO-fallback} baz", {}), "foo fallback baz");
 	// dots work fine
-	assert.equal(
-		interpolate("foo ${my.var} baz", { "my.var": "dot" }),
-		"foo dot baz"
-	);
+	assert.equal(interpolate("foo ${my.var} baz", { "my.var": "dot" }), "foo dot baz");
 
 	// whitespace in variable names (edge case)
 	assert.equal(interpolate("foo ${ BAR } baz", {}), "foo  baz");
@@ -210,10 +189,7 @@ test("malformed and edge case syntax", () => {
 
 test("special characters in values", () => {
 	// special regex characters in values shouldn't break
-	assert.equal(
-		interpolate("${VAR}", { VAR: "$.*+?[]{}()|^\\" }),
-		"$.*+?[]{}()|^\\"
-	);
+	assert.equal(interpolate("${VAR}", { VAR: "$.*+?[]{}()|^\\" }), "$.*+?[]{}()|^\\");
 
 	// newlines and tabs in values
 	assert.equal(interpolate("${VAR}", { VAR: "line1\nline2" }), "line1\nline2");
@@ -237,10 +213,7 @@ test("dollar sign escape ($$)", () => {
 	assert.equal(interpolate("$${VAR}", { VAR: "x" }), "${VAR}");
 
 	// mixed
-	assert.equal(
-		interpolate("$$USD ${AMOUNT}", { AMOUNT: "100" }),
-		"$USD 100"
-	);
+	assert.equal(interpolate("$$USD ${AMOUNT}", { AMOUNT: "100" }), "$USD 100");
 
 	// three $ in a row: first two escape, third interpolates
 	assert.equal(interpolate("$$$VAR", { VAR: "x" }), "$x");
@@ -286,7 +259,7 @@ test("colons and other specials inside default / error / replacement values", ()
 	// URL-style defaults with embedded colons
 	assert.equal(
 		interpolate("${URL:-http://host:8080/path}", {}),
-		"http://host:8080/path"
+		"http://host:8080/path",
 	);
 	// Default values may contain dashes, question marks, plus signs
 	assert.equal(interpolate("${A:-a-b?c+d}", {}), "a-b?c+d");

@@ -68,7 +68,7 @@
  */
 export function interpolate(
 	str: string,
-	context?: Record<string, string> | null
+	context?: Record<string, string> | null,
 ): string {
 	const ctx = context ?? {};
 	// biome-ignore lint/suspicious/noPrototypeBuiltins: same semantics as Object.hasOwn, without the ES2022 floor
@@ -93,16 +93,16 @@ export function interpolate(
 			// https://docs.docker.com/reference/compose-file/interpolation/
 
 			// ${VAR:-default} / ${VAR-default}
-			const colonDashMatch = braced.match(/^([^:?!+\-]+):-(.*)$/);
-			const dashMatch = braced.match(/^([^:?!+\-]+)-(.*)$/);
+			const colonDashMatch = braced.match(/^([^:?!+-]+):-(.*)$/);
+			const dashMatch = braced.match(/^([^:?!+-]+)-(.*)$/);
 
 			// ${VAR:?error} / ${VAR?error} / ${VAR:!error} / ${VAR!error}
-			const colonQuestMatch = braced.match(/^([^:?!+\-]+):[!?](.*)$/);
-			const questMatch = braced.match(/^([^:?!+\-]+)[!?](.*)$/);
+			const colonQuestMatch = braced.match(/^([^:?!+-]+):[!?](.*)$/);
+			const questMatch = braced.match(/^([^:?!+-]+)[!?](.*)$/);
 
 			// ${VAR:+replacement} / ${VAR+replacement}
-			const colonPlusMatch = braced.match(/^([^:?!+\-]+):\+(.*)$/);
-			const plusMatch = braced.match(/^([^:?!+\-]+)\+(.*)$/);
+			const colonPlusMatch = braced.match(/^([^:?!+-]+):\+(.*)$/);
+			const plusMatch = braced.match(/^([^:?!+-]+)\+(.*)$/);
 
 			let varName: string;
 			let defaultValue: string | undefined;
@@ -159,6 +159,6 @@ export function interpolate(
 
 			// simple case - return value or empty string if unset
 			return value ?? "";
-		}
+		},
 	);
 }
